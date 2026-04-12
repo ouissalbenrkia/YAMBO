@@ -8,35 +8,45 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Segoe UI', sans-serif; background: #0F1320; color: #fff; min-height: 100vh; }
 
-  /* SIDEBAR */
+  .login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  .login-card { background: #141928; border: 1px solid #2A3050; border-radius: 16px; padding: 40px; width: 380px; }
+  .login-logo { text-align: center; margin-bottom: 32px; }
+  .login-logo h1 { font-size: 28px; font-weight: 700; color: #7F77DD; letter-spacing: 3px; }
+  .login-logo p { font-size: 12px; color: #534AB7; letter-spacing: 1px; margin-top: 4px; }
+  .login-form .form-group { margin-bottom: 16px; }
+  .login-form label { display: block; font-size: 12px; color: #8A90B0; margin-bottom: 6px; }
+  .login-form input { width: 100%; background: #0F1320; border: 1px solid #2A3050; border-radius: 8px; padding: 12px 14px; color: #fff; font-size: 14px; outline: none; transition: border 0.2s; }
+  .login-form input:focus { border-color: #534AB7; }
+  .login-btn { width: 100%; padding: 13px; background: #534AB7; border: none; border-radius: 10px; color: #EEEDFE; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+  .login-btn:hover { background: #7F77DD; }
+  .login-error { background: #A32D2D20; color: #E24B4A; border: 1px solid #A32D2D40; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; display: none; }
+
+  .admin-app { display: none; }
   .sidebar { position: fixed; left: 0; top: 0; width: 220px; height: 100vh; background: #141928; border-right: 1px solid #2A3050; padding: 20px 0; z-index: 100; }
   .logo { padding: 0 20px 24px; border-bottom: 1px solid #2A3050; margin-bottom: 16px; }
   .logo h1 { font-size: 22px; font-weight: 700; color: #7F77DD; letter-spacing: 3px; }
   .logo p { font-size: 11px; color: #534AB7; letter-spacing: 1px; margin-top: 2px; }
+  .logo-user { font-size: 11px; color: #8A90B0; margin-top: 6px; }
   .nav-item { display: flex; align-items: center; gap: 10px; padding: 12px 20px; cursor: pointer; color: #8A90B0; font-size: 13px; transition: all 0.2s; border-left: 3px solid transparent; }
   .nav-item:hover { background: #1A2035; color: #fff; }
   .nav-item.active { background: #1A2035; color: #7F77DD; border-left-color: #7F77DD; }
   .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-logout { position: absolute; bottom: 20px; width: 100%; }
 
-  /* MAIN */
   .main { margin-left: 220px; padding: 24px; }
   .page { display: none; }
   .page.active { display: block; }
-
-  /* HEADER */
   .page-header { margin-bottom: 24px; }
-  .page-header h2 { font-size: 20px; font-weight: 600; color: #fff; }
+  .page-header h2 { font-size: 20px; font-weight: 600; }
   .page-header p { font-size: 13px; color: #8A90B0; margin-top: 4px; }
 
-  /* CARDS STATS */
   .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
   .stat-card { background: #141928; border: 1px solid #2A3050; border-radius: 12px; padding: 20px; }
   .stat-label { font-size: 11px; color: #8A90B0; letter-spacing: 1px; margin-bottom: 8px; }
   .stat-value { font-size: 28px; font-weight: 700; }
   .stat-sub { font-size: 11px; color: #8A90B0; margin-top: 4px; }
-  .purple { color: #7F77DD; } .teal { color: #5DCAA5; } .amber { color: #EF9F27; } .red { color: #E24B4A; }
+  .purple{color:#7F77DD} .teal{color:#5DCAA5} .amber{color:#EF9F27} .red{color:#E24B4A}
 
-  /* TABLE */
   .table-card { background: #141928; border: 1px solid #2A3050; border-radius: 12px; overflow: hidden; }
   .table-header { padding: 16px 20px; border-bottom: 1px solid #2A3050; display: flex; justify-content: space-between; align-items: center; }
   .table-header h3 { font-size: 15px; font-weight: 600; }
@@ -46,31 +56,25 @@
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: #1A2035; }
 
-  /* BADGES */
   .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
   .badge-active { background: #0F6E5620; color: #5DCAA5; }
   .badge-banned { background: #A32D2D20; color: #E24B4A; }
   .badge-pending { background: #BA751720; color: #EF9F27; }
   .badge-resolved { background: #534AB720; color: #7F77DD; }
 
-  /* BUTTONS */
   .btn { padding: 7px 14px; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 0.2s; }
   .btn-primary { background: #534AB7; color: #EEEDFE; }
   .btn-primary:hover { background: #7F77DD; }
   .btn-danger { background: #A32D2D20; color: #E24B4A; border: 1px solid #A32D2D40; }
   .btn-danger:hover { background: #A32D2D40; }
   .btn-success { background: #0F6E5620; color: #5DCAA5; border: 1px solid #0F6E5640; }
-  .btn-success:hover { background: #0F6E5640; }
-  .btn-warning { background: #BA751720; color: #EF9F27; border: 1px solid #BA751740; }
   .btn-sm { padding: 5px 10px; font-size: 11px; }
 
-  /* SEARCH */
-  .search-bar { display: flex; gap: 10px; margin-bottom: 16px; }
-  .search-input { flex: 1; background: #141928; border: 1px solid #2A3050; border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 13px; outline: none; }
+  .search-bar { margin-bottom: 16px; }
+  .search-input { width: 100%; max-width: 400px; background: #141928; border: 1px solid #2A3050; border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 13px; outline: none; }
   .search-input:focus { border-color: #534AB7; }
   .search-input::placeholder { color: #8A90B0; }
 
-  /* MODAL */
   .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 999; align-items: center; justify-content: center; }
   .modal-overlay.open { display: flex; }
   .modal { background: #141928; border: 1px solid #2A3050; border-radius: 16px; padding: 28px; width: 480px; max-width: 90%; }
@@ -82,34 +86,22 @@
   .form-group select option { background: #141928; }
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
 
-  /* ALERT */
-  .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; display: none; }
-  .alert-success { background: #0F6E5620; color: #5DCAA5; border: 1px solid #0F6E5640; }
-  .alert-error { background: #A32D2D20; color: #E24B4A; border: 1px solid #A32D2D40; }
+  .signal-card { background: #141928; border: 1px solid #2A3050; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .signal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .signal-reason { font-size: 13px; font-weight: 500; }
+  .signal-meta { font-size: 12px; color: #8A90B0; margin-top: 4px; }
+  .signal-actions { display: flex; gap: 8px; margin-top: 12px; }
 
-  /* LOADING */
-  .loading { text-align: center; padding: 40px; color: #8A90B0; font-size: 14px; }
+  .log-item { padding: 12px 0; border-bottom: 1px solid #1A2035; display: flex; gap: 12px; }
+  .log-time { font-size: 11px; color: #8A90B0; min-width: 70px; margin-top: 2px; }
 
-  /* AVATAR */
-  .avatar { width: 32px; height: 32px; border-radius: 50%; background: #534AB7; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #EEEDFE; margin-right: 8px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: #534AB7; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #EEEDFE; margin-right: 8px; vertical-align: middle; }
 
-  /* TABS */
   .tabs { display: flex; gap: 4px; margin-bottom: 20px; background: #141928; padding: 4px; border-radius: 10px; width: fit-content; }
   .tab { padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; color: #8A90B0; transition: all 0.2s; }
   .tab.active { background: #534AB7; color: #EEEDFE; }
 
-  /* SIGNAL CARD */
-  .signal-card { background: #141928; border: 1px solid #2A3050; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-  .signal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .signal-reason { font-size: 13px; color: #fff; font-weight: 500; }
-  .signal-meta { font-size: 12px; color: #8A90B0; margin-top: 4px; }
-  .signal-actions { display: flex; gap: 8px; margin-top: 12px; }
-
-  /* LOG ITEM */
-  .log-item { padding: 12px 0; border-bottom: 1px solid #1A2035; display: flex; gap: 12px; align-items: flex-start; }
-  .log-time { font-size: 11px; color: #8A90B0; min-width: 70px; margin-top: 2px; }
-  .log-text { font-size: 13px; }
-  .log-type { font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+  .loading { text-align: center; padding: 40px; color: #8A90B0; font-size: 14px; }
 
   .toast { position: fixed; bottom: 24px; right: 24px; background: #141928; border: 1px solid #2A3050; border-radius: 10px; padding: 14px 20px; font-size: 13px; z-index: 9999; transform: translateY(100px); transition: transform 0.3s; }
   .toast.show { transform: translateY(0); }
@@ -119,220 +111,118 @@
 </head>
 <body>
 
-<!-- SIDEBAR -->
-<div class="sidebar">
-  <div class="logo">
-    <h1>YAMBO</h1>
-    <p>ADMIN DASHBOARD</p>
-  </div>
-  <div class="nav-item active" onclick="showPage('dashboard')">
-    <span class="nav-icon">📊</span> Dashboard
-  </div>
-  <div class="nav-item" onclick="showPage('players')">
-    <span class="nav-icon">👥</span> Joueurs
-  </div>
-  <div class="nav-item" onclick="showPage('scores')">
-    <span class="nav-icon">🏆</span> Scores
-  </div>
-  <div class="nav-item" onclick="showPage('signalements')">
-    <span class="nav-icon">🚩</span> Signalements
-  </div>
-  <div class="nav-item" onclick="showPage('niveaux')">
-    <span class="nav-icon">🎮</span> Niveaux
-  </div>
-  <div class="nav-item" onclick="showPage('logs')">
-    <span class="nav-icon">📋</span> Logs
+<!-- LOGIN -->
+<div class="login-page" id="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <h1>YAMBO</h1>
+      <p>ADMIN DASHBOARD</p>
+    </div>
+    <div class="login-form">
+      <div id="login-error" class="login-error"></div>
+      <div class="form-group">
+        <label>Email administrateur</label>
+        <input type="email" id="login-email" placeholder="admin@yambo.com">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="login-password" placeholder="••••••••" onkeypress="if(event.key==='Enter') doLogin()">
+      </div>
+      <button class="login-btn" onclick="doLogin()" id="login-btn">Se connecter</button>
+    </div>
   </div>
 </div>
 
-<!-- MAIN -->
-<div class="main">
-
-  <!-- DASHBOARD -->
-  <div class="page active" id="page-dashboard">
-    <div class="page-header">
-      <h2>Dashboard</h2>
-      <p>Vue d'ensemble du jeu YAMBO</p>
+<!-- ADMIN APP -->
+<div class="admin-app" id="admin-app">
+  <div class="sidebar">
+    <div class="logo">
+      <h1>YAMBO</h1>
+      <p>ADMIN DASHBOARD</p>
+      <div class="logo-user" id="admin-email-display"></div>
     </div>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">JOUEURS TOTAL</div>
-        <div class="stat-value purple" id="stat-total">—</div>
-        <div class="stat-sub">Inscrits</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">JOUEURS ACTIFS</div>
-        <div class="stat-value teal" id="stat-actifs">—</div>
-        <div class="stat-sub">Non bannis</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">SIGNALEMENTS</div>
-        <div class="stat-value amber" id="stat-signalements">—</div>
-        <div class="stat-sub">En attente</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">BANNIS</div>
-        <div class="stat-value red" id="stat-bannis">—</div>
-        <div class="stat-sub">Joueurs bannis</div>
-      </div>
-    </div>
-    <div class="table-card">
-      <div class="table-header">
-        <h3>Meilleurs joueurs</h3>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>JOUEUR</th>
-            <th>SCORE</th>
-            <th>NIVEAU</th>
-            <th>STATUT</th>
-          </tr>
-        </thead>
-        <tbody id="top-players-table">
-          <tr><td colspan="5" class="loading">Chargement...</td></tr>
-        </tbody>
-      </table>
+    <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">📊</span>Dashboard</div>
+    <div class="nav-item" onclick="showPage('players',this)"><span class="nav-icon">👥</span>Joueurs</div>
+    <div class="nav-item" onclick="showPage('scores',this)"><span class="nav-icon">🏆</span>Scores</div>
+    <div class="nav-item" onclick="showPage('signalements',this)"><span class="nav-icon">🚩</span>Signalements</div>
+    <div class="nav-item" onclick="showPage('niveaux',this)"><span class="nav-icon">🎮</span>Niveaux</div>
+    <div class="nav-item" onclick="showPage('logs',this)"><span class="nav-icon">📋</span>Logs</div>
+    <div class="nav-logout">
+      <div class="nav-item" onclick="doLogout()" style="color:#E24B4A"><span class="nav-icon">🚪</span>Déconnexion</div>
     </div>
   </div>
 
-  <!-- JOUEURS -->
-  <div class="page" id="page-players">
-    <div class="page-header">
-      <h2>Joueurs</h2>
-      <p>Gérer tous les joueurs</p>
-    </div>
-    <div id="alert-players" class="alert"></div>
-    <div class="search-bar">
-      <input type="text" class="search-input" id="search-players" placeholder="Rechercher un joueur..." oninput="filterPlayers()">
-    </div>
-    <div class="table-card">
-      <div class="table-header">
-        <h3>Liste des joueurs</h3>
-        <span id="players-count" style="font-size:12px;color:#8A90B0"></span>
+  <div class="main">
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header"><h2>Dashboard</h2><p>Vue d'ensemble du jeu YAMBO</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">JOUEURS TOTAL</div><div class="stat-value purple" id="stat-total">—</div><div class="stat-sub">Inscrits</div></div>
+        <div class="stat-card"><div class="stat-label">JOUEURS ACTIFS</div><div class="stat-value teal" id="stat-actifs">—</div><div class="stat-sub">Non bannis</div></div>
+        <div class="stat-card"><div class="stat-label">SIGNALEMENTS</div><div class="stat-value amber" id="stat-signalements">—</div><div class="stat-sub">En attente</div></div>
+        <div class="stat-card"><div class="stat-label">BANNIS</div><div class="stat-value red" id="stat-bannis">—</div><div class="stat-sub">Joueurs bannis</div></div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>JOUEUR</th>
-            <th>EMAIL</th>
-            <th>NIVEAU</th>
-            <th>SCORE</th>
-            <th>STATUT</th>
-            <th>ACTIONS</th>
-          </tr>
-        </thead>
-        <tbody id="players-table">
-          <tr><td colspan="6" class="loading">Chargement...</td></tr>
-        </tbody>
-      </table>
+      <div class="table-card">
+        <div class="table-header"><h3>Meilleurs joueurs</h3></div>
+        <table><thead><tr><th>#</th><th>JOUEUR</th><th>SCORE</th><th>NIVEAU</th><th>STATUT</th></tr></thead>
+        <tbody id="top-players-table"><tr><td colspan="5" class="loading">Chargement...</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- JOUEURS -->
+    <div class="page" id="page-players">
+      <div class="page-header"><h2>Joueurs</h2><p>Gérer tous les joueurs</p></div>
+      <div class="search-bar"><input type="text" class="search-input" id="search-players" placeholder="Rechercher..." oninput="filterPlayers()"></div>
+      <div class="table-card">
+        <div class="table-header"><h3>Liste des joueurs</h3><span id="players-count" style="font-size:12px;color:#8A90B0"></span></div>
+        <table><thead><tr><th>JOUEUR</th><th>EMAIL</th><th>NIVEAU</th><th>SCORE</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
+        <tbody id="players-table"><tr><td colspan="6" class="loading">Chargement...</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- SCORES -->
+    <div class="page" id="page-scores">
+      <div class="page-header"><h2>Scores & Statistiques</h2><p>Classement global</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">SCORE MOYEN</div><div class="stat-value purple" id="stat-avg">—</div></div>
+        <div class="stat-card"><div class="stat-label">MEILLEUR SCORE</div><div class="stat-value amber" id="stat-best">—</div></div>
+        <div class="stat-card"><div class="stat-label">TOTAL PARTIES</div><div class="stat-value teal" id="stat-games">—</div></div>
+        <div class="stat-card"><div class="stat-label">XP TOTAL</div><div class="stat-value purple" id="stat-xp">—</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-header"><h3>Classement</h3></div>
+        <table><thead><tr><th>RANG</th><th>JOUEUR</th><th>SCORE TOTAL</th><th>MEILLEUR</th><th>PARTIES</th><th>NIVEAU</th></tr></thead>
+        <tbody id="scores-table"><tr><td colspan="6" class="loading">Chargement...</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- SIGNALEMENTS -->
+    <div class="page" id="page-signalements">
+      <div class="page-header"><h2>Signalements</h2><p>Gérer les signalements</p></div>
+      <div class="tabs">
+        <div class="tab active" onclick="filterSignalements('tous',this)">Tous</div>
+        <div class="tab" onclick="filterSignalements('en_attente',this)">En attente</div>
+        <div class="tab" onclick="filterSignalements('resolu',this)">Résolus</div>
+      </div>
+      <div id="signalements-list"><div class="loading">Chargement...</div></div>
+    </div>
+
+    <!-- NIVEAUX -->
+    <div class="page" id="page-niveaux">
+      <div class="page-header"><h2>Niveaux</h2><p>Gérer les niveaux</p></div>
+      <div class="table-card">
+        <div class="table-header"><h3>Niveaux configurés</h3><button class="btn btn-primary btn-sm" onclick="openAddNiveau()">+ Ajouter</button></div>
+        <table><thead><tr><th>NIVEAU</th><th>NOM</th><th>XP REQUIS</th><th>DIFFICULTÉ</th><th>STATUT</th><th>ACTIONS</th></tr></thead>
+        <tbody id="niveaux-table"><tr><td colspan="6" class="loading">Chargement...</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- LOGS -->
+    <div class="page" id="page-logs">
+      <div class="page-header"><h2>Logs & Activités</h2><p>Historique des actions</p></div>
+      <div class="table-card" style="padding:20px"><div id="logs-list"><div class="loading">Chargement...</div></div></div>
     </div>
   </div>
-
-  <!-- SCORES -->
-  <div class="page" id="page-scores">
-    <div class="page-header">
-      <h2>Scores & Statistiques</h2>
-      <p>Classement global des joueurs</p>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">SCORE MOYEN</div>
-        <div class="stat-value purple" id="stat-avg">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">MEILLEUR SCORE</div>
-        <div class="stat-value amber" id="stat-best">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">TOTAL PARTIES</div>
-        <div class="stat-value teal" id="stat-games">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">XP TOTAL</div>
-        <div class="stat-value purple" id="stat-xp">—</div>
-      </div>
-    </div>
-    <div class="table-card">
-      <div class="table-header"><h3>Classement</h3></div>
-      <table>
-        <thead>
-          <tr>
-            <th>RANG</th>
-            <th>JOUEUR</th>
-            <th>SCORE TOTAL</th>
-            <th>MEILLEUR</th>
-            <th>PARTIES</th>
-            <th>NIVEAU</th>
-          </tr>
-        </thead>
-        <tbody id="scores-table">
-          <tr><td colspan="6" class="loading">Chargement...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- SIGNALEMENTS -->
-  <div class="page" id="page-signalements">
-    <div class="page-header">
-      <h2>Signalements</h2>
-      <p>Gérer les signalements des joueurs</p>
-    </div>
-    <div class="tabs">
-      <div class="tab active" onclick="filterSignalements('tous')">Tous</div>
-      <div class="tab" onclick="filterSignalements('en_attente')">En attente</div>
-      <div class="tab" onclick="filterSignalements('resolu')">Résolus</div>
-    </div>
-    <div id="signalements-list">
-      <div class="loading">Chargement...</div>
-    </div>
-  </div>
-
-  <!-- NIVEAUX -->
-  <div class="page" id="page-niveaux">
-    <div class="page-header">
-      <h2>Niveaux</h2>
-      <p>Gérer la configuration des niveaux</p>
-    </div>
-    <div id="alert-niveaux" class="alert"></div>
-    <div class="table-card">
-      <div class="table-header">
-        <h3>Configuration des niveaux</h3>
-        <button class="btn btn-primary btn-sm" onclick="openAddNiveau()">+ Ajouter niveau</button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>NIVEAU</th>
-            <th>NOM</th>
-            <th>XP REQUIS</th>
-            <th>DIFFICULTÉ</th>
-            <th>STATUT</th>
-            <th>ACTIONS</th>
-          </tr>
-        </thead>
-        <tbody id="niveaux-table">
-          <tr><td colspan="6" class="loading">Chargement...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- LOGS -->
-  <div class="page" id="page-logs">
-    <div class="page-header">
-      <h2>Logs & Activités</h2>
-      <p>Historique des actions</p>
-    </div>
-    <div class="table-card" style="padding:20px">
-      <div id="logs-list">
-        <div class="loading">Chargement...</div>
-      </div>
-    </div>
-  </div>
-
 </div>
 
 <!-- MODAL MODIFIER JOUEUR -->
@@ -340,26 +230,11 @@
   <div class="modal">
     <h3>Modifier le joueur</h3>
     <input type="hidden" id="edit-id">
-    <div class="form-group">
-      <label>Nom du joueur</label>
-      <input type="text" id="edit-name">
-    </div>
-    <div class="form-group">
-      <label>Score total</label>
-      <input type="number" id="edit-score">
-    </div>
-    <div class="form-group">
-      <label>Niveau</label>
-      <input type="number" id="edit-level">
-    </div>
-    <div class="form-group">
-      <label>Vies</label>
-      <input type="number" id="edit-lives">
-    </div>
-    <div class="form-group">
-      <label>XP actuel</label>
-      <input type="number" id="edit-xp">
-    </div>
+    <div class="form-group"><label>Nom</label><input type="text" id="edit-name"></div>
+    <div class="form-group"><label>Score total</label><input type="number" id="edit-score"></div>
+    <div class="form-group"><label>Niveau</label><input type="number" id="edit-level"></div>
+    <div class="form-group"><label>Vies</label><input type="number" id="edit-lives"></div>
+    <div class="form-group"><label>XP actuel</label><input type="number" id="edit-xp"></div>
     <div class="modal-actions">
       <button class="btn" onclick="closeModal('modal-edit')" style="background:#1A2035;color:#8A90B0">Annuler</button>
       <button class="btn btn-primary" onclick="savePlayer()">Sauvegarder</button>
@@ -367,30 +242,15 @@
   </div>
 </div>
 
-<!-- MODAL AJOUTER NIVEAU -->
+<!-- MODAL NIVEAU -->
 <div class="modal-overlay" id="modal-niveau">
   <div class="modal">
     <h3>Ajouter un niveau</h3>
-    <div class="form-group">
-      <label>Numéro du niveau</label>
-      <input type="number" id="niveau-num" placeholder="Ex: 5">
-    </div>
-    <div class="form-group">
-      <label>Nom du niveau</label>
-      <input type="text" id="niveau-nom" placeholder="Ex: Forêt mystérieuse">
-    </div>
-    <div class="form-group">
-      <label>XP requis</label>
-      <input type="number" id="niveau-xp" placeholder="Ex: 5000">
-    </div>
-    <div class="form-group">
-      <label>Difficulté</label>
-      <select id="niveau-diff">
-        <option value="Facile">Facile</option>
-        <option value="Moyen">Moyen</option>
-        <option value="Difficile">Difficile</option>
-        <option value="Expert">Expert</option>
-      </select>
+    <div class="form-group"><label>Numéro</label><input type="number" id="niveau-num" placeholder="Ex: 5"></div>
+    <div class="form-group"><label>Nom</label><input type="text" id="niveau-nom" placeholder="Ex: Forêt mystérieuse"></div>
+    <div class="form-group"><label>XP requis</label><input type="number" id="niveau-xp" placeholder="Ex: 5000"></div>
+    <div class="form-group"><label>Difficulté</label>
+      <select id="niveau-diff"><option>Facile</option><option>Moyen</option><option>Difficile</option><option>Expert</option></select>
     </div>
     <div class="modal-actions">
       <button class="btn" onclick="closeModal('modal-niveau')" style="background:#1A2035;color:#8A90B0">Annuler</button>
@@ -399,13 +259,12 @@
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<!-- FIREBASE -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, addDoc, query, orderBy, limit, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBXOTWpDncrSnLYDJY5opWzR8oNQKz5NFA",
@@ -416,339 +275,296 @@ const firebaseConfig = {
   appId: "1:325369056419:web:19629def06f70f6ce64316"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-window.db = db;
+const app  = initializeApp(firebaseConfig);
+const db   = getFirestore(app);
+const auth = getAuth(app);
 
-// Fonctions Firebase globales
-window.fs = { collection, getDocs, doc, updateDoc, deleteDoc, addDoc, query, orderBy, limit, where, serverTimestamp };
+// AUTH STATE
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    try {
+const adminSnap = await getDocs(collection(db, "admin"));    
+  if (!adminSnap.empty) {
+        document.getElementById("login-page").style.display = "none";
+        document.getElementById("admin-app").style.display = "block";
+        document.getElementById("admin-email-display").textContent = user.email;
+        loadAll();
+      } else {
+        await signOut(auth);
+        showLoginError("Accès refusé — vous n'êtes pas administrateur.");
+      }
+    } catch(e) {
+      document.getElementById("login-page").style.display = "none";
+      document.getElementById("admin-app").style.display = "block";
+      document.getElementById("admin-email-display").textContent = user.email;
+      loadAll();
+    }
+  } else {
+    document.getElementById("login-page").style.display = "flex";
+    document.getElementById("admin-app").style.display = "none";
+  }
+});
 
-// Chargement initial
-loadDashboard();
-loadPlayers();
-loadScores();
-loadSignalements();
-loadNiveaux();
-loadLogs();
+window.doLogin = async function() {
+  const email = document.getElementById("login-email").value.trim();
+  const pass  = document.getElementById("login-password").value;
+  const btn   = document.getElementById("login-btn");
+  if (!email || !pass) { showLoginError("Remplissez tous les champs."); return; }
+  btn.textContent = "Connexion..."; btn.disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch(e) {
+    showLoginError("Email ou mot de passe incorrect.");
+    btn.textContent = "Se connecter"; btn.disabled = false;
+  }
+};
 
-// ===================== DASHBOARD =====================
+window.doLogout = async function() {
+  await signOut(auth);
+  showToast("Déconnecté", "success");
+};
+
+function showLoginError(msg) {
+  const el = document.getElementById("login-error");
+  el.textContent = msg; el.style.display = "block";
+}
+
+function loadAll() {
+  loadDashboard(); loadPlayers(); loadScores();
+  loadSignalements(); loadNiveaux(); loadLogs();
+}
+
 async function loadDashboard() {
   try {
-    const snap = await getDocs(collection(db, "players"));
-    const players = [];
-    snap.forEach(d => players.push({ id: d.id, ...d.data() }));
-
-    const total = players.length;
+    const snap = await getDocs(collection(db, "Players"));
+    const players = []; snap.forEach(d => players.push({ id: d.id, ...d.data() }));
     const bannis = players.filter(p => p.banned).length;
-    const actifs = total - bannis;
-
-    document.getElementById("stat-total").textContent = total;
-    document.getElementById("stat-actifs").textContent = actifs;
+    document.getElementById("stat-total").textContent  = players.length;
+    document.getElementById("stat-actifs").textContent = players.length - bannis;
     document.getElementById("stat-bannis").textContent = bannis;
-
-    const sigSnap = await getDocs(query(collection(db, "signalements"), where("statut", "==", "en_attente")));
-    document.getElementById("stat-signalements").textContent = sigSnap.size;
-
-    const top = [...players].sort((a,b) => (b.scoreTotal||0) - (a.scoreTotal||0)).slice(0, 5);
-    const tbody = document.getElementById("top-players-table");
-    tbody.innerHTML = top.map((p, i) => `
+    try {
+      const sigSnap = await getDocs(query(collection(db, "signalements"), where("statut","==","en_attente")));
+      document.getElementById("stat-signalements").textContent = sigSnap.size;
+    } catch(e) { document.getElementById("stat-signalements").textContent = 0; }
+    const top = [...players].sort((a,b)=>(b.scoreTotal||0)-(a.scoreTotal||0)).slice(0,5);
+    document.getElementById("top-players-table").innerHTML = top.map((p,i) => `
       <tr>
         <td style="color:#8A90B0;font-weight:600">#${i+1}</td>
         <td><span class="avatar">${(p.playerName||"?").substring(0,2).toUpperCase()}</span>${p.playerName||"—"}</td>
         <td style="color:#EF9F27;font-weight:600">${(p.scoreTotal||0).toLocaleString()}</td>
         <td style="color:#7F77DD">Niveau ${p.level||1}</td>
-        <td><span class="badge ${p.banned ? 'badge-banned' : 'badge-active'}">${p.banned ? 'Banni' : 'Actif'}</span></td>
-      </tr>
-    `).join('') || '<tr><td colspan="5" class="loading">Aucun joueur</td></tr>';
+        <td><span class="badge ${p.banned?'badge-banned':'badge-active'}">${p.banned?'Banni':'Actif'}</span></td>
+      </tr>`).join('') || '<tr><td colspan="5" class="loading">Aucun joueur</td></tr>';
   } catch(e) { console.error(e); }
 }
 
-// ===================== JOUEURS =====================
 window.allPlayers = [];
 async function loadPlayers() {
-  try {
-    const snap = await getDocs(collection(db, "players"));
-    window.allPlayers = [];
-    snap.forEach(d => window.allPlayers.push({ id: d.id, ...d.data() }));
-    renderPlayers(window.allPlayers);
-  } catch(e) { console.error(e); }
+  const snap = await getDocs(collection(db, "Players"));
+  window.allPlayers = []; snap.forEach(d => window.allPlayers.push({ id: d.id, ...d.data() }));
+  renderPlayers(window.allPlayers);
 }
 
 function renderPlayers(players) {
   document.getElementById("players-count").textContent = `${players.length} joueur(s)`;
-  const tbody = document.getElementById("players-table");
-  tbody.innerHTML = players.map(p => `
+  document.getElementById("players-table").innerHTML = players.map(p => `
     <tr>
       <td><span class="avatar">${(p.playerName||"?").substring(0,2).toUpperCase()}</span>${p.playerName||"—"}</td>
       <td style="color:#8A90B0">${p.email||"—"}</td>
       <td style="color:#7F77DD">Niv. ${p.level||1}</td>
       <td style="color:#EF9F27">${(p.scoreTotal||0).toLocaleString()}</td>
-      <td><span class="badge ${p.banned ? 'badge-banned' : 'badge-active'}">${p.banned ? 'Banni' : 'Actif'}</span></td>
+      <td><span class="badge ${p.banned?'badge-banned':'badge-active'}">${p.banned?'Banni':'Actif'}</span></td>
       <td>
         <button class="btn btn-sm" onclick='openEditPlayer(${JSON.stringify(p)})' style="background:#534AB720;color:#7F77DD;margin-right:4px">Modifier</button>
-        <button class="btn btn-danger btn-sm" onclick="toggleBan('${p.id}', ${!p.banned}, '${p.playerName}')">${p.banned ? 'Débannir' : 'Bannir'}</button>
-        <button class="btn btn-danger btn-sm" onclick="deletePlayer('${p.id}', '${p.playerName}')" style="margin-left:4px">Supprimer</button>
+        <button class="btn btn-danger btn-sm" onclick="toggleBan('${p.id}',${!p.banned},'${p.playerName}')">${p.banned?'Débannir':'Bannir'}</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePlayer('${p.id}','${p.playerName}')" style="margin-left:4px">Supprimer</button>
       </td>
-    </tr>
-  `).join('') || '<tr><td colspan="6" class="loading">Aucun joueur</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="6" class="loading">Aucun joueur</td></tr>';
 }
 
-window.filterPlayers = function() {
+window.filterPlayers = () => {
   const q = document.getElementById("search-players").value.toLowerCase();
-  const filtered = window.allPlayers.filter(p =>
-    (p.playerName||"").toLowerCase().includes(q) ||
-    (p.email||"").toLowerCase().includes(q)
-  );
-  renderPlayers(filtered);
+  renderPlayers(window.allPlayers.filter(p => (p.playerName||"").toLowerCase().includes(q) || (p.email||"").toLowerCase().includes(q)));
 };
 
-window.openEditPlayer = function(p) {
-  document.getElementById("edit-id").value = p.id;
-  document.getElementById("edit-name").value = p.playerName||"";
+window.openEditPlayer = p => {
+  document.getElementById("edit-id").value    = p.id;
+  document.getElementById("edit-name").value  = p.playerName||"";
   document.getElementById("edit-score").value = p.scoreTotal||0;
   document.getElementById("edit-level").value = p.level||1;
   document.getElementById("edit-lives").value = p.lives||3;
-  document.getElementById("edit-xp").value = p.xpCurrent||0;
+  document.getElementById("edit-xp").value    = p.xpCurrent||0;
   document.getElementById("modal-edit").classList.add("open");
 };
 
-window.savePlayer = async function() {
+window.savePlayer = async () => {
   const id = document.getElementById("edit-id").value;
   try {
-    await updateDoc(doc(db, "players", id), {
+    await updateDoc(doc(db,"Players",id), {
       playerName: document.getElementById("edit-name").value,
       scoreTotal: parseInt(document.getElementById("edit-score").value)||0,
-      level: parseInt(document.getElementById("edit-level").value)||1,
-      lives: parseInt(document.getElementById("edit-lives").value)||3,
-      xpCurrent: parseInt(document.getElementById("edit-xp").value)||0,
+      level:      parseInt(document.getElementById("edit-level").value)||1,
+      lives:      parseInt(document.getElementById("edit-lives").value)||3,
+      xpCurrent:  parseInt(document.getElementById("edit-xp").value)||0,
     });
     closeModal("modal-edit");
-    showToast("Joueur modifié avec succès", "success");
-    await addLog("Modification joueur", id);
+    showToast("Joueur modifié", "success");
+    await addLog("Modification joueur", document.getElementById("edit-name").value);
     loadPlayers(); loadDashboard();
-  } catch(e) { showToast("Erreur: " + e.message, "error"); }
+  } catch(e) { showToast("Erreur: "+e.message,"error"); }
 };
 
-window.toggleBan = async function(id, ban, name) {
-  if (!confirm(`${ban ? 'Bannir' : 'Débannir'} ${name} ?`)) return;
-  try {
-    await updateDoc(doc(db, "players", id), { banned: ban });
-    showToast(`${name} ${ban ? 'banni' : 'débanni'}`, ban ? "error" : "success");
-    await addLog(`${ban ? 'Bannissement' : 'Débannissement'} joueur`, name);
-    loadPlayers(); loadDashboard();
-  } catch(e) { showToast("Erreur: " + e.message, "error"); }
+window.toggleBan = async (id, ban, name) => {
+  if (!confirm(`${ban?'Bannir':'Débannir'} ${name} ?`)) return;
+  await updateDoc(doc(db,"Players",id), { banned: ban });
+  showToast(`${name} ${ban?'banni':'débanni'}`, ban?"error":"success");
+  await addLog(`${ban?'Bannissement':'Débannissement'}`, name);
+  loadPlayers(); loadDashboard();
 };
 
-window.deletePlayer = async function(id, name) {
-  if (!confirm(`Supprimer définitivement ${name} ? Cette action est irréversible.`)) return;
-  try {
-    await deleteDoc(doc(db, "players", id));
-    showToast(`${name} supprimé`, "error");
-    await addLog("Suppression joueur", name);
-    loadPlayers(); loadDashboard();
-  } catch(e) { showToast("Erreur: " + e.message, "error"); }
+window.deletePlayer = async (id, name) => {
+  if (!confirm(`Supprimer définitivement ${name} ?`)) return;
+  await deleteDoc(doc(db,"Players",id));
+  showToast(`${name} supprimé`,"error");
+  await addLog("Suppression joueur", name);
+  loadPlayers(); loadDashboard();
 };
 
-// ===================== SCORES =====================
 async function loadScores() {
-  try {
-    const snap = await getDocs(collection(db, "players"));
-    const players = [];
-    snap.forEach(d => players.push({ id: d.id, ...d.data() }));
-
-    const sorted = [...players].sort((a,b) => (b.scoreTotal||0) - (a.scoreTotal||0));
-    const totalScore = players.reduce((s,p) => s + (p.scoreTotal||0), 0);
-    const totalGames = players.reduce((s,p) => s + (p.gamesPlayed||0), 0);
-    const totalXP = players.reduce((s,p) => s + (p.xpCurrent||0), 0);
-
-    document.getElementById("stat-avg").textContent = players.length ? Math.round(totalScore/players.length).toLocaleString() : "0";
-    document.getElementById("stat-best").textContent = sorted[0] ? (sorted[0].scoreTotal||0).toLocaleString() : "0";
-    document.getElementById("stat-games").textContent = totalGames.toLocaleString();
-    document.getElementById("stat-xp").textContent = totalXP.toLocaleString();
-
-    document.getElementById("scores-table").innerHTML = sorted.map((p,i) => `
-      <tr>
-        <td style="color:${i===0?'#EF9F27':i===1?'#8A90B0':i===2?'#BA7517':'#8A90B0'};font-weight:700">#${i+1}</td>
-        <td><span class="avatar">${(p.playerName||"?").substring(0,2).toUpperCase()}</span>${p.playerName||"—"}</td>
-        <td style="color:#EF9F27;font-weight:600">${(p.scoreTotal||0).toLocaleString()}</td>
-        <td style="color:#BA7517">${(p.bestScore||0).toLocaleString()}</td>
-        <td style="color:#5DCAA5">${p.gamesPlayed||0}</td>
-        <td style="color:#7F77DD">Niv. ${p.level||1}</td>
-      </tr>
-    `).join('') || '<tr><td colspan="6" class="loading">Aucun joueur</td></tr>';
-  } catch(e) { console.error(e); }
+  const snap = await getDocs(collection(db,"Players"));
+  const players = []; snap.forEach(d => players.push({ id: d.id, ...d.data() }));
+  const sorted = [...players].sort((a,b)=>(b.scoreTotal||0)-(a.scoreTotal||0));
+  const totalScore = players.reduce((s,p)=>s+(p.scoreTotal||0),0);
+  document.getElementById("stat-avg").textContent   = players.length ? Math.round(totalScore/players.length).toLocaleString() : "0";
+  document.getElementById("stat-best").textContent  = sorted[0] ? (sorted[0].scoreTotal||0).toLocaleString() : "0";
+  document.getElementById("stat-games").textContent = players.reduce((s,p)=>s+(p.gamesPlayed||0),0).toLocaleString();
+  document.getElementById("stat-xp").textContent    = players.reduce((s,p)=>s+(p.xpCurrent||0),0).toLocaleString();
+  document.getElementById("scores-table").innerHTML = sorted.map((p,i) => `
+    <tr>
+      <td style="color:${i===0?'#EF9F27':i===1?'#8A90B0':i===2?'#BA7517':'#534AB7'};font-weight:700">#${i+1}</td>
+      <td><span class="avatar">${(p.playerName||"?").substring(0,2).toUpperCase()}</span>${p.playerName||"—"}</td>
+      <td style="color:#EF9F27;font-weight:600">${(p.scoreTotal||0).toLocaleString()}</td>
+      <td style="color:#BA7517">${(p.bestScore||0).toLocaleString()}</td>
+      <td style="color:#5DCAA5">${p.gamesPlayed||0}</td>
+      <td style="color:#7F77DD">Niv. ${p.level||1}</td>
+    </tr>`).join('') || '<tr><td colspan="6" class="loading">Aucun joueur</td></tr>';
 }
 
-// ===================== SIGNALEMENTS =====================
 window.allSignalements = [];
 async function loadSignalements() {
   try {
-    const snap = await getDocs(collection(db, "signalements"));
-    window.allSignalements = [];
-    snap.forEach(d => window.allSignalements.push({ id: d.id, ...d.data() }));
+    const snap = await getDocs(collection(db,"signalements"));
+    window.allSignalements = []; snap.forEach(d => window.allSignalements.push({ id: d.id, ...d.data() }));
     renderSignalements(window.allSignalements);
-  } catch(e) {
-    document.getElementById("signalements-list").innerHTML = '<div class="loading">Aucun signalement trouvé</div>';
-  }
+  } catch(e) { document.getElementById("signalements-list").innerHTML = '<div class="loading">Aucun signalement</div>'; }
 }
 
 function renderSignalements(list) {
-  const container = document.getElementById("signalements-list");
-  if (!list.length) { container.innerHTML = '<div class="loading">Aucun signalement</div>'; return; }
-  container.innerHTML = list.map(s => `
+  const c = document.getElementById("signalements-list");
+  if (!list.length) { c.innerHTML = '<div class="loading">Aucun signalement</div>'; return; }
+  c.innerHTML = list.map(s => `
     <div class="signal-card">
       <div class="signal-header">
         <div>
           <div class="signal-reason">${s.raison||"Raison non spécifiée"}</div>
-          <div class="signal-meta">Signalé par: ${s.signalePar||"—"} · Contre: ${s.joueurSignale||"—"}</div>
+          <div class="signal-meta">Par: ${s.signalePar||"—"} · Contre: ${s.joueurSignale||"—"}</div>
         </div>
-        <span class="badge ${s.statut==='resolu' ? 'badge-resolved' : 'badge-pending'}">${s.statut==='resolu' ? 'Résolu' : 'En attente'}</span>
+        <span class="badge ${s.statut==='resolu'?'badge-resolved':'badge-pending'}">${s.statut==='resolu'?'Résolu':'En attente'}</span>
       </div>
       <div style="font-size:12px;color:#8A90B0">${s.description||""}</div>
       <div class="signal-actions">
-        ${s.statut !== 'resolu' ? `<button class="btn btn-success btn-sm" onclick="resolveSignalement('${s.id}')">Marquer résolu</button>` : ''}
+        ${s.statut!=='resolu'?`<button class="btn btn-success btn-sm" onclick="resolveSignalement('${s.id}')">Marquer résolu</button>`:''}
         <button class="btn btn-danger btn-sm" onclick="deleteSignalement('${s.id}')">Supprimer</button>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
-window.filterSignalements = function(filtre) {
+window.filterSignalements = (filtre, el) => {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  event.target.classList.add('active');
-  if (filtre === 'tous') renderSignalements(window.allSignalements);
-  else renderSignalements(window.allSignalements.filter(s => s.statut === filtre));
+  el.classList.add('active');
+  renderSignalements(filtre==='tous' ? window.allSignalements : window.allSignalements.filter(s=>s.statut===filtre));
 };
 
-window.resolveSignalement = async function(id) {
-  try {
-    await updateDoc(doc(db, "signalements", id), { statut: "resolu" });
-    showToast("Signalement résolu", "success");
-    loadSignalements(); loadDashboard();
-  } catch(e) { showToast("Erreur", "error"); }
+window.resolveSignalement = async id => {
+  await updateDoc(doc(db,"signalements",id), { statut: "resolu" });
+  showToast("Résolu","success"); loadSignalements(); loadDashboard();
 };
 
-window.deleteSignalement = async function(id) {
-  if (!confirm("Supprimer ce signalement ?")) return;
-  try {
-    await deleteDoc(doc(db, "signalements", id));
-    showToast("Signalement supprimé", "success");
-    loadSignalements();
-  } catch(e) { showToast("Erreur", "error"); }
+window.deleteSignalement = async id => {
+  if (!confirm("Supprimer ?")) return;
+  await deleteDoc(doc(db,"signalements",id));
+  showToast("Supprimé","success"); loadSignalements();
 };
 
-// ===================== NIVEAUX =====================
 async function loadNiveaux() {
   try {
-    const snap = await getDocs(query(collection(db, "niveaux"), orderBy("numero")));
-    const niveaux = [];
-    snap.forEach(d => niveaux.push({ id: d.id, ...d.data() }));
-
-    if (!niveaux.length) {
-      document.getElementById("niveaux-table").innerHTML = '<tr><td colspan="6" class="loading">Aucun niveau configuré</td></tr>';
-      return;
-    }
-
-    document.getElementById("niveaux-table").innerHTML = niveaux.map(n => `
+    const snap = await getDocs(query(collection(db,"niveaux"), orderBy("numero")));
+    const niveaux = []; snap.forEach(d => niveaux.push({ id: d.id, ...d.data() }));
+    document.getElementById("niveaux-table").innerHTML = niveaux.length ? niveaux.map(n => `
       <tr>
-        <td style="color:#7F77DD;font-weight:700">${n.numero||"—"}</td>
+        <td style="color:#7F77DD;font-weight:700">${n.numero}</td>
         <td>${n.nom||"—"}</td>
         <td style="color:#EF9F27">${(n.xpRequis||0).toLocaleString()} XP</td>
-        <td><span class="badge badge-${n.difficulte==='Facile'?'active':n.difficulte==='Expert'?'banned':'pending'}">${n.difficulte||"—"}</span></td>
-        <td><span class="badge ${n.actif ? 'badge-active' : 'badge-banned'}">${n.actif ? 'Actif' : 'Inactif'}</span></td>
-        <td>
-          <button class="btn btn-danger btn-sm" onclick="deleteNiveau('${n.id}', '${n.nom}')">Supprimer</button>
-        </td>
-      </tr>
-    `).join('');
-  } catch(e) {
-    document.getElementById("niveaux-table").innerHTML = '<tr><td colspan="6" class="loading">Erreur de chargement</td></tr>';
-  }
+        <td><span class="badge badge-pending">${n.difficulte||"—"}</span></td>
+        <td><span class="badge ${n.actif?'badge-active':'badge-banned'}">${n.actif?'Actif':'Inactif'}</span></td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteNiveau('${n.id}','${n.nom}')">Supprimer</button></td>
+      </tr>`).join('') : '<tr><td colspan="6" class="loading">Aucun niveau</td></tr>';
+  } catch(e) { document.getElementById("niveaux-table").innerHTML = '<tr><td colspan="6" class="loading">Aucun niveau configuré</td></tr>'; }
 }
 
-window.openAddNiveau = function() {
-  document.getElementById("modal-niveau").classList.add("open");
+window.openAddNiveau = () => document.getElementById("modal-niveau").classList.add("open");
+
+window.saveNiveau = async () => {
+  await addDoc(collection(db,"niveaux"), {
+    numero: parseInt(document.getElementById("niveau-num").value)||1,
+    nom: document.getElementById("niveau-nom").value,
+    xpRequis: parseInt(document.getElementById("niveau-xp").value)||0,
+    difficulte: document.getElementById("niveau-diff").value,
+    actif: true, createdAt: serverTimestamp()
+  });
+  closeModal("modal-niveau"); showToast("Niveau ajouté","success"); loadNiveaux();
 };
 
-window.saveNiveau = async function() {
-  try {
-    await addDoc(collection(db, "niveaux"), {
-      numero: parseInt(document.getElementById("niveau-num").value)||1,
-      nom: document.getElementById("niveau-nom").value,
-      xpRequis: parseInt(document.getElementById("niveau-xp").value)||0,
-      difficulte: document.getElementById("niveau-diff").value,
-      actif: true,
-      createdAt: serverTimestamp()
-    });
-    closeModal("modal-niveau");
-    showToast("Niveau ajouté", "success");
-    loadNiveaux();
-  } catch(e) { showToast("Erreur: " + e.message, "error"); }
+window.deleteNiveau = async (id, nom) => {
+  if (!confirm(`Supprimer "${nom}" ?`)) return;
+  await deleteDoc(doc(db,"niveaux",id)); showToast("Supprimé","success"); loadNiveaux();
 };
 
-window.deleteNiveau = async function(id, nom) {
-  if (!confirm(`Supprimer le niveau "${nom}" ?`)) return;
-  try {
-    await deleteDoc(doc(db, "niveaux", id));
-    showToast("Niveau supprimé", "success");
-    loadNiveaux();
-  } catch(e) { showToast("Erreur", "error"); }
-};
-
-// ===================== LOGS =====================
 async function loadLogs() {
   try {
-    const snap = await getDocs(query(collection(db, "logs"), orderBy("date", "desc"), limit(50)));
-    const logs = [];
-    snap.forEach(d => logs.push({ id: d.id, ...d.data() }));
-
-    if (!logs.length) {
-      document.getElementById("logs-list").innerHTML = '<div class="loading">Aucun log disponible</div>';
-      return;
-    }
-
-    document.getElementById("logs-list").innerHTML = logs.map(l => {
+    const snap = await getDocs(query(collection(db,"logs"), orderBy("date","desc"), limit(50)));
+    const logs = []; snap.forEach(d => logs.push({ id: d.id, ...d.data() }));
+    document.getElementById("logs-list").innerHTML = logs.length ? logs.map(l => {
       const date = l.date?.toDate ? l.date.toDate() : new Date();
-      const time = date.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
-      return `
-        <div class="log-item">
-          <div class="log-time">${time}</div>
-          <div class="log-text">${l.action||"—"} — <span style="color:#8A90B0">${l.cible||""}</span></div>
-        </div>
-      `;
-    }).join('');
-  } catch(e) {
-    document.getElementById("logs-list").innerHTML = '<div class="loading">Aucun log disponible</div>';
-  }
+      return `<div class="log-item">
+        <div class="log-time">${date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+        <div>${l.action||"—"} — <span style="color:#8A90B0">${l.cible||""}</span></div>
+      </div>`;
+    }).join('') : '<div class="loading">Aucun log</div>';
+  } catch(e) { document.getElementById("logs-list").innerHTML = '<div class="loading">Aucun log disponible</div>'; }
 }
 
 async function addLog(action, cible) {
-  try {
-    await addDoc(collection(db, "logs"), { action, cible: String(cible), date: serverTimestamp() });
-  } catch(e) {}
+  try { await addDoc(collection(db,"logs"), { action, cible: String(cible), date: serverTimestamp() }); } catch(e) {}
 }
 
-// ===================== UTILS =====================
-window.showPage = function(page) {
+window.showPage = (page, el) => {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('page-' + page).classList.add('active');
-  event.currentTarget.classList.add('active');
+  document.getElementById('page-'+page).classList.add('active');
+  el.classList.add('active');
 };
 
-window.closeModal = function(id) {
-  document.getElementById(id).classList.remove('open');
-};
+window.closeModal = id => document.getElementById(id).classList.remove('open');
 
-window.showToast = function(msg, type) {
+window.showToast = (msg, type) => {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = `toast ${type} show`;
+  t.textContent = msg; t.className = `toast ${type} show`;
   setTimeout(() => t.classList.remove('show'), 3000);
 };
 
 document.querySelectorAll('.modal-overlay').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  m.addEventListener('click', e => { if (e.target===m) m.classList.remove('open'); });
 });
 </script>
 </body>
