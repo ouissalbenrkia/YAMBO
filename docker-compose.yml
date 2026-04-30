@@ -1,0 +1,37 @@
+services:
+  # ── Mock API (dev only) ──────────────────────────────────────────────────
+  mock-api:
+    build: ./mock-api
+    container_name: yambo-mock-api
+    ports:
+      - "5000:5000"   # gateway  — ApiManager.cs
+      - "8081:8081"   # legacy   — LoginAPI.cs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/api/menu/profil/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── Unity CI build (optional — needs a valid UNITY_LICENSE) ─────────────
+  unity-build:
+    image: unityci/editor:ubuntu-2022.3.62f3-base-1.0
+    container_name: yambo-unity-build
+    profiles: ["build"]          # only runs with: docker compose --profile build up
+    volumes:
+      - .:/project
+      - unity-cache:/root/.cache/unity3d
+    working_dir: /project
+    environment:
+      - UNITY_LICENSE            # export UNITY_LICENSE="$(cat /path/to/file.ulf)"
+    command: >
+      unity-editor
+        -batchmode
+        -quit
+        -logFile /dev/stdout
+        -projectPath /project
+        -buildTarget StandaloneLinux64
+        -executeMethod BuildScript.BuildFromCommandLine
+
+volumes:
+  unity-cache:
