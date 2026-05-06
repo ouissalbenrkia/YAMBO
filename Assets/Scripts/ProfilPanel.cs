@@ -6,6 +6,8 @@ using System.Collections;
 
 public class ProfilPanel : MonoBehaviour
 {
+    [Header("=== MANAGERS ===")]
+    public SettingsManager settingsManager;
     [Header("=== TEXTES ===")]
     public TextMeshProUGUI playerNameText;
     public TextMeshProUGUI levelText;
@@ -126,10 +128,15 @@ public class ProfilPanel : MonoBehaviour
 
     public void OnSettingsClicked()
     {
+        Debug.Log("OnSettingsClicked called!");
+        Debug.Log("settingsPanel: " + (settingsPanel != null ? settingsPanel.name : "NULL"));
         gameObject.SetActive(false);
-        if (settingsPanel) settingsPanel.SetActive(true);
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(true);
+            settingsPanel.transform.SetAsLastSibling();
+        }
     }
-
     public void OnLogoutClicked()
     {
         if (FirebaseManager.Instance != null)

@@ -3,6 +3,7 @@ using UnityEngine;
 public class SettingsManager : MonoBehaviour
 {
     public GameObject settingsPanel;
+    public GameObject returnPanel;
 
     void Start()
     {
@@ -15,7 +16,12 @@ public class SettingsManager : MonoBehaviour
     }
 
     public void CloseSettings()
-    { 
+    {
         settingsPanel.SetActive(false);
+        if (returnPanel != null)
+        {
+            returnPanel.SetActive(true);
+            returnPanel = null;
+        }
     }
 }
