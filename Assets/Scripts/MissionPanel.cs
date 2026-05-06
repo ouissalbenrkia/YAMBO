@@ -83,25 +83,36 @@ public class MissionPanel : MonoBehaviour
         if (request.result == UnityWebRequest.Result.Success)
         {
             string json = request.downloadHandler.text;
-            Debug.Log("Missions: " + json);
+            Debug.Log("Missions JSON recu: " + json);
 
+            // Wrap pour JsonUtility qui ne gere pas les tableaux racine
             string wrapped = "{\"items\":" + json + "}";
-            MissionListWrapper wrapper = JsonUtility.FromJson<MissionListWrapper>(wrapped);
 
-            if (wrapper != null && wrapper.items != null && wrapper.items.Length > 0)
+            try
             {
-              
-                foreach (MissionEntry m in wrapper.items)
-                    CreateRow(m);
+                MissionListWrapper wrapper = JsonUtility.FromJson<MissionListWrapper>(wrapped);
+
+                if (wrapper != null && wrapper.items != null && wrapper.items.Length > 0)
+                {
+                    Debug.Log("Nombre de missions: " + wrapper.items.Length);
+                    foreach (MissionEntry m in wrapper.items)
+                        CreateRow(m);
+                }
+                else
+                {
+                    Debug.LogWarning("Wrapper null ou vide. JSON recu: " + json);
+                    CreateMessageRow("No missions available", textMuted);
+                }
             }
-            else
+            catch (System.Exception e)
             {
-                CreateMessageRow("No missions available", textMuted);
+                Debug.LogError("Erreur parsing JSON: " + e.Message + " | JSON: " + json);
+                CreateMessageRow("Erreur parsing donnees", new Color(0.9f, 0.3f, 0.3f, 1f));
             }
         }
         else
         {
-            Debug.LogError("Mission API error: " + request.error);
+            Debug.LogError("Mission API error: " + request.error + " | Code: " + request.responseCode);
             CreateMessageRow("Failed to load missions", new Color(0.9f, 0.3f, 0.3f, 1f));
         }
     }
