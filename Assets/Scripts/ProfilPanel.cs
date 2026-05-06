@@ -33,14 +33,7 @@ public class ProfilPanel : MonoBehaviour
     // ← Mettez ici l'ID Firebase de votre joueur test
     private string testUserId = "64KMRLfqVOm2Fs8oQytp";
 
-    void Start()
-    {
-        playButton.onClick.AddListener(OnPlayClicked);
-        settingsButton.onClick.AddListener(OnSettingsClicked);
-        logoutButton.onClick.AddListener(OnLogoutClicked);
-        closeButton.onClick.AddListener(OnCloseClicked);
-    }
-
+  
     void OnEnable()
     {
         Debug.Log("ProfilPanel ENABLED");
@@ -125,19 +118,19 @@ public class ProfilPanel : MonoBehaviour
         }
     }
 
-    void OnPlayClicked()
+    public void OnPlayClicked()
     {
         gameObject.SetActive(false);
         UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
     }
 
-    void OnSettingsClicked()
+    public void OnSettingsClicked()
     {
         gameObject.SetActive(false);
         if (settingsPanel) settingsPanel.SetActive(true);
     }
 
-    void OnLogoutClicked()
+    public void OnLogoutClicked()
     {
         if (FirebaseManager.Instance != null)
             FirebaseManager.Instance.Logout();
@@ -145,7 +138,7 @@ public class ProfilPanel : MonoBehaviour
         if (loginPanel) loginPanel.SetActive(true);
     }
 
-    void OnCloseClicked()
+    public void OnCloseClicked()
     {
         gameObject.SetActive(false);
         if (menuPanel) menuPanel.SetActive(true);

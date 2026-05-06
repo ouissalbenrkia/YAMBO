@@ -7,20 +7,26 @@ public class MenuManager : MonoBehaviour
     public GameObject menuPanel;
     public GameObject profilPanel;
     public GameObject settingsPanel;
+    public GameObject scorePanel;
+    public GameObject missionPanel;
 
     public void PlayGame()
     {
-        SceneManager.LoadScene("MissionScene");
+        SceneManager.LoadScene("MenuMaps");
     }
 
     public void OpenMissions()
     {
-        SceneManager.LoadScene("MissionsScene");
+        menuPanel.SetActive(false);
+        missionPanel.SetActive(true);
+        missionPanel.transform.SetAsLastSibling();
     }
 
     public void OpenScores()
     {
-        SceneManager.LoadScene("ScoresScene");
+        menuPanel.SetActive(false);
+        scorePanel.SetActive(true);
+        scorePanel.transform.SetAsLastSibling();
     }
 
     public void OpenShop()
@@ -36,15 +42,11 @@ public class MenuManager : MonoBehaviour
 
     public void OpenProfil()
     {
-        Debug.Log("Profil button clicked");
-
         menuPanel.SetActive(false);
         profilPanel.SetActive(true);
-
-        // FORCE le panel devant tous les autres
         profilPanel.transform.SetAsLastSibling();
-
     }
+
     public void CloseProfil()
     {
         profilPanel.SetActive(false);

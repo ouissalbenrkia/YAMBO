@@ -1,0 +1,17 @@
+Library/
+Temp/
+obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.opendb
+*.VC.db
+**/*.meta.orig
